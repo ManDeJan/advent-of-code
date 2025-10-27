@@ -1,6 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 // Expected: Part 1: 719796 Part 2: 144554112
 
 pub fn run(input: aoc.Input) anyerror!aoc.Output {

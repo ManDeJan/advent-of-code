@@ -1,6 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 // I'll admit it, this was probably better done in perl.
 
 pub fn run(input: aoc.Input) !aoc.Output {

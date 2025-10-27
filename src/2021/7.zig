@@ -1,6 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 pub noinline fn run(input: aoc.Input) !aoc.Output {
     var part1: i64 = 0;
     var part2: i64 = 0;
@@ -10,7 +9,7 @@ pub noinline fn run(input: aoc.Input) !aoc.Output {
     var sum: u32 = 0;
     while (nums_s.next()) |num_s| {
         const num = try std.fmt.parseInt(u16, num_s, 10);
-        try nums.append(num);
+        try nums.append(aoc.allocator, num);
         sum += num;
     }
     std.mem.sort(u16, nums.items, {}, comptime std.sort.asc(u16));

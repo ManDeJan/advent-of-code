@@ -1,6 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 pub fn run(input: aoc.Input) !aoc.Output {
     var part1: i64 = 0;
     var part2: i64 = 0;
@@ -8,23 +7,23 @@ pub fn run(input: aoc.Input) !aoc.Output {
     var monkey_lines = aoc.split(input, "\n\n");
     var monkeys1 = aoc.newVec(Monkey);
     var monkeys2 = aoc.newVec(Monkey);
-    defer monkeys1.deinit();
-    defer monkeys2.deinit();
+    defer monkeys1.deinit(aoc.allocator);
+    defer monkeys2.deinit(aoc.allocator);
 
     while (monkey_lines.next()) |monkey_line| {
-        try monkeys1.append(try Monkey.init(monkey_line));
-        try monkeys2.append(try Monkey.init(monkey_line));
+        try monkeys1.append(aoc.allocator, try Monkey.init(monkey_line));
+        try monkeys2.append(aoc.allocator, try Monkey.init(monkey_line));
     }
-    defer for (monkeys1.items) |monkey| monkey.deinit();
-    defer for (monkeys2.items) |monkey| monkey.deinit();
+    defer for (monkeys1.items) |*monkey| monkey.deinit();
+    defer for (monkeys2.items) |*monkey| monkey.deinit();
 
     const total_items = blk: {
         var total_items: usize = 0;
         for (monkeys1.items) |monkey| total_items += monkey.items.items.len;
         break :blk total_items;
     };
-    for (monkeys1.items) |*monkey| try monkey.items.ensureTotalCapacity(total_items);
-    for (monkeys2.items) |*monkey| try monkey.items.ensureTotalCapacity(total_items);
+    for (monkeys1.items) |*monkey| try monkey.items.ensureTotalCapacity(aoc.allocator, total_items);
+    for (monkeys2.items) |*monkey| try monkey.items.ensureTotalCapacity(aoc.allocator, total_items);
 
     const common_divsor = calculate_common_divisor(&monkeys1);
 
@@ -107,7 +106,7 @@ const Monkey = struct {
             .items = blk: {
                 var items = aoc.newVec(u64);
                 var item_lines = aoc.tokenize(item_line, ", ");
-                while (item_lines.next()) |item| try items.append(try std.fmt.parseUnsigned(u8, item, 10));
+                while (item_lines.next()) |item| try items.append(aoc.allocator, try std.fmt.parseUnsigned(u8, item, 10));
                 break :blk items;
             },
             .operation = switch (oper_line[0]) {
@@ -124,8 +123,8 @@ const Monkey = struct {
         };
     }
 
-    pub fn deinit(self: Monkey) void {
-        self.items.deinit();
+    pub fn deinit(self: *Monkey) void {
+        self.items.deinit(aoc.allocator);
     }
 };
 

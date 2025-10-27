@@ -1,14 +1,13 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 pub fn run(input: aoc.Input) !aoc.Output {
     var part1: aoc.OutputPart1 = 0;
     var part2: aoc.OutputPart2 = 0;
 
     var left_list = try aoc.newVecCap(i32, 1024);
     var rght_list = try aoc.newVecCap(i32, 1024);
-    defer left_list.deinit();
-    defer rght_list.deinit();
+    defer left_list.deinit(aoc.allocator);
+    defer rght_list.deinit(aoc.allocator);
 
     var lines = aoc.splitLines(input);
     while (lines.next()) |line| {

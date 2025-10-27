@@ -1,6 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 pub noinline fn run(input: aoc.Input) !aoc.Output {
     // @setEvalBranchQuota(50000);
     var part1: i64 = 0;

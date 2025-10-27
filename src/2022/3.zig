@@ -1,6 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 const BitSet = std.bit_set.IntegerBitSet(letterToValue('Z') + 1);
 
 pub fn run(input: aoc.Input) !aoc.Output {

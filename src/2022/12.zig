@@ -1,6 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 pub fn run(input: aoc.Input) !aoc.Output {
     var map: MapType align(8) = aoc.field(MapWidth, MapHeight, @as(u8, 0));
 

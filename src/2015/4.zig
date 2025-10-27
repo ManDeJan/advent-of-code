@@ -1,5 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
+const aoc = @import("../common.zig");
 const Md5 = @import("md5.zig").Md5;
 // const Md5 = std.crypto.hash.Md5;
 
@@ -11,11 +11,11 @@ pub fn run(input: aoc.Input) !aoc.Output {
     var part2found: bool = false;
 
     var input_hash = Md5.init(.{});
-    input_hash.update(input[0..if (input[input.len-1] == '\n') input.len - 1 else input.len]);
+    input_hash.update(input[0..if (input[input.len - 1] == '\n') input.len - 1 else input.len]);
     while (true) {
         var buf align(16) = [_]u8{undefined} ** 8;
         var out align(16) = [_]u8{undefined} ** 16;
-        const len = std.fmt.formatIntBuf(buf[0..], count, 10, .lower, .{}); // 50.000 μs
+        const len = std.fmt.printInt(&buf, count, 10, .lower, .{});
 
         var final_hash = input_hash;
         final_hash.update(buf[0..len]);

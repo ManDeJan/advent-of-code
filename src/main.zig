@@ -47,7 +47,7 @@ pub fn main() !void {
         aoc.print("┌─────────┐\n", .{});
         aoc.print("│\x1B[1mYear {s}\x1B[0m│\n", .{solution_year.year});
         aoc.print("├───┬─────┴──────────┬────────────────┬──────────────┐\n", .{});
-        aoc.print("│\x1B[1mDay\x1B[0m│\x1B[1m{s: ^16}\x1B[0m│\x1B[1m{s: ^16}\x1B[0m│\x1B[1m{s: ^14}\x1B[0m│\n", .{"Part 1", "Part 2", "Time"});
+        aoc.print("│\x1B[1mDay\x1B[0m│\x1B[1m{s: ^16}\x1B[0m│\x1B[1m{s: ^16}\x1B[0m│\x1B[1m{s: ^14}\x1B[0m│\n", .{ "Part 1", "Part 2", "Time" });
 
         var year_ns: u64 = 0;
         for (solution_year.days, 0..) |solution_day, day_idx| {
@@ -59,7 +59,7 @@ pub fn main() !void {
             const input_filename = aoc.printToString("inputs/{s}/{s}.txt", .{ solution_year.year, solution_day });
             defer aoc.allocator.free(input_filename);
             const func_type = solution_year.funcs[day_idx];
-            const input align(1 << 21) = try std.fs.cwd().readFileAlloc(aoc.allocator, input_filename, 1024 * 1024);
+            const input align(1 << 21) = try std.fs.cwd().readFileAlloc(input_filename, aoc.allocator, .limited(1024 * 1024));
             defer aoc.allocator.free(input);
 
             var result: aoc.Output = undefined;
@@ -91,11 +91,11 @@ pub fn main() !void {
             year_ns += time;
             switch (func_type) {
                 .outputAsInt => {
-                    _ = std.fmt.formatIntBuf(&result_text_1, result.part1, 10, .lower, .{});
-                    _ = std.fmt.formatIntBuf(&result_text_2, result.part2, 10, .lower, .{});
+                    _ = std.fmt.printInt(&result_text_1, result.part1, 10, .lower, .{});
+                    _ = std.fmt.printInt(&result_text_2, result.part2, 10, .lower, .{});
                 },
                 .outputAsIntText => {
-                    _ = std.fmt.formatIntBuf(&result_text_1, result.part1, 10, .lower, .{});
+                    _ = std.fmt.printInt(&result_text_1, result.part1, 10, .lower, .{});
                 },
                 else => {},
             }
@@ -106,10 +106,10 @@ pub fn main() !void {
                 @as(f64, @floatFromInt(time)) / std.time.ns_per_us,
             });
         }
+        total_ns += year_ns;
 
         aoc.print("└───┴────────────────┴──────┬─────────┼─────────── + ┤\n", .{});
-        total_ns += year_ns;
-        aoc.print("                            │\x1B[1mYear time│{d:>11.3} μs\x1B[0m│\n", .{@as(f64, @floatFromInt(year_ns)) / std.time.ns_per_us});
+        aoc.print("                            │\x1B[1mYear time\x1B[0m│\x1B[1m{d:>11.3} μs\x1B[0m│\n", .{@as(f64, @floatFromInt(year_ns)) / std.time.ns_per_us});
         aoc.print("                            └─────────┴──────────────┘", .{});
     }
     aoc.print("\nTotal time:\x1B[1m {d:.3} ms\x1B[0m\n", .{@as(f64, @floatFromInt(total_ns)) / std.time.ns_per_ms});

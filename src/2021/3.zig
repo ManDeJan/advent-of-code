@@ -1,12 +1,11 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 pub noinline fn run(input: aoc.Input) !aoc.Output {
     var part1: i64 = 0;
     var part2: i64 = 0;
 
     var nums = try aoc.inputAsInts(u12, input, 2);
-    defer nums.deinit();
+    defer nums.deinit(aoc.allocator);
     std.mem.sort(u12, nums.items, {}, comptime std.sort.asc(u12));
 
     var bit_counts = [_]u32{0} ** 12;

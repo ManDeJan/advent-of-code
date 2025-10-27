@@ -1,5 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
+const aoc = @import("../common.zig");
 
 pub fn run(input: aoc.Input, part1: []u8, part2: []u8) !void {
     var input_sections = aoc.split(input, "\n\n");
@@ -18,9 +18,9 @@ pub fn run(input: aoc.Input, part1: []u8, part2: []u8) !void {
     const max_boxes = stack_count * std.mem.count(u8, header, "\n");
 
     var stacks1 = try std.ArrayList(std.ArrayList(u8)).initCapacity(aoc.allocator, stack_count);
-    var stacks2 = try stacks1.clone();
-    defer stacks1.deinit();
-    defer stacks2.deinit();
+    var stacks2 = try stacks1.clone(aoc.allocator);
+    defer stacks1.deinit(aoc.allocator);
+    defer stacks2.deinit(aoc.allocator);
     {
         var i: usize = 0;
         while (i < stack_count) : (i += 1) {
@@ -28,11 +28,11 @@ pub fn run(input: aoc.Input, part1: []u8, part2: []u8) !void {
             stacks2.appendAssumeCapacity(try std.ArrayList(u8).initCapacity(aoc.allocator, max_boxes));
         }
     }
-    defer for (stacks1.items) |s| {
-        s.deinit();
+    defer for (stacks1.items) |*s| {
+        s.deinit(aoc.allocator);
     };
-    defer for (stacks2.items) |s| {
-        s.deinit();
+    defer for (stacks2.items) |*s| {
+        s.deinit(aoc.allocator);
     };
 
     {
@@ -57,7 +57,7 @@ pub fn run(input: aoc.Input, part1: []u8, part2: []u8) !void {
         {
             var i: usize = 0;
             while (i < amt) : (i += 1)
-                stacks1.items[dst - 1].appendAssumeCapacity(stacks1.items[src - 1].pop());
+                stacks1.items[dst - 1].appendAssumeCapacity(stacks1.items[src - 1].pop().?);
         }
         const len = stacks2.items[src - 1].items.len;
         stacks2.items[dst - 1].appendSliceAssumeCapacity(stacks2.items[src - 1].items[len - amt .. len]);

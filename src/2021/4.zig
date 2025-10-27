@@ -1,5 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
+const aoc = @import("../common.zig");
 
 pub noinline fn run(input: aoc.Input) !aoc.Output {
     var part1: i64 = 0;
@@ -11,7 +11,7 @@ pub noinline fn run(input: aoc.Input) !aoc.Output {
     var bingo_line = aoc.tokenize(lines.next().?, ",");
 
     while (bingo_line.next()) |bingo_num| {
-        try bingo_nums.append(try std.fmt.parseInt(u8, bingo_num, 10));
+        try bingo_nums.append(aoc.allocator, try std.fmt.parseInt(u8, bingo_num, 10));
     }
 
     // is this data oriented design? 🤡
@@ -26,10 +26,10 @@ pub noinline fn run(input: aoc.Input) !aoc.Output {
         for (&board) |*num| {
             num.* = try std.fmt.parseInt(u8, board_nums.next().?, 10);
         }
-        try bingo_boards.append(board);
-        try board_tallys.append([_]u8{0} ** (5 + 5));
-        try board_totals.append(0);
-        try board_finished.append(false);
+        try bingo_boards.append(aoc.allocator, board);
+        try board_tallys.append(aoc.allocator, [_]u8{0} ** (5 + 5));
+        try board_totals.append(aoc.allocator, 0);
+        try board_finished.append(aoc.allocator, false);
     }
     // the above takes about 26 microseconds
 

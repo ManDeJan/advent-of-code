@@ -1,6 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 const MemoryCell = struct {
     amt: i32,
     ins: u8,

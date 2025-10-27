@@ -1,6 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 //   0:      1:      2:      3:      4:     5:      6:      7:      8:      9:
 //  aaaa    ....    aaaa    aaaa    ....    aaaa    aaaa    aaaa    aaaa    aaaa
 // b    c  .    c  .    c  .    c  b    c  b    .  b    .  .    c  b    c  b    c

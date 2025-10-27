@@ -1,10 +1,9 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 pub fn run(input: aoc.Input, part2: []u8) !aoc.OutputPart1 {
     var part1: i64 = 0;
     var cpu = try SimpleCPU.initMemory(aoc.allocator, input);
-    defer cpu.deinit();
+    defer cpu.deinit(aoc.allocator);
 
     cpu.nCycles(19);
     part1 += cpu.signalStrength();
@@ -56,30 +55,25 @@ const SimpleCPU = struct {
     memory: std.ArrayList(Mem),
     screen: [240]u8,
 
-    pub fn init(allocator: std.mem.Allocator) Self {
-        return .{
+    pub fn initMemory(allocator: std.mem.Allocator, input: aoc.Input) !Self {
+        var self = Self{
             .rx = 1,
             .pc = 0,
             .cycles = 1,
             .state = .done,
-            .memory = std.ArrayList(Mem).init(allocator),
+            .memory = try std.ArrayList(Mem).initCapacity(allocator, input.len / 7 * 2 + 1),
             .screen = [_]u8{'.'} ** 240,
         };
-    }
 
-    pub fn initMemory(allocator: std.mem.Allocator, input: aoc.Input) !Self {
-        var self = Self.init(allocator);
         try self.readInput(input);
         return self;
     }
 
-    pub fn deinit(self: Self) void {
-        self.memory.deinit();
+    pub fn deinit(self: *Self, allocator: std.mem.Allocator) void {
+        self.memory.deinit(allocator);
     }
 
     pub fn readInput(self: *Self, input: aoc.Input) !void {
-        try self.memory.ensureTotalCapacity(input.len / 7 * 2 + 1); // Assume worst case scenario of all lines are "addx 1\n" which would require 2 bytes of memory for every 7 characters of input
-
         var instructions = aoc.tokenize(input, "\n");
         while (instructions.next()) |inst| {
             if (inst[0] == 'n') {

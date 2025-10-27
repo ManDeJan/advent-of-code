@@ -1,11 +1,10 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
-const Pair = [2]u32;
+const aoc = @import("../common.zig");
+const Pair = [2]i32;
 
 fn findEnd(haystack: []const u8) ?usize {
     aoc.assert(haystack.len == "000,000)".len);
-    return std.mem.indexOfScalarPos(u8, haystack, 0, ')');
+    return std.mem.indexOfScalarPos(u8, haystack, "0,0".len, ')');
 }
 
 fn parsePair(pair: []const u8) !Pair {
@@ -21,8 +20,8 @@ fn parsePair(pair: []const u8) !Pair {
     }
     if (idxcomma == null) return .{ 0, 0 };
     return .{
-        try aoc.parseInt(u16, pair[0..idxcomma.?]),
-        try aoc.parseInt(u16, pair[idxcomma.? + 1 ..]),
+        try aoc.parseInt(i16, pair[0..idxcomma.?]),
+        try aoc.parseInt(i16, pair[idxcomma.? + 1 ..]),
     };
 }
 
@@ -40,10 +39,10 @@ pub fn run(input: aoc.Input) !aoc.Output {
         const rem = input[i..];
         // aoc.print("{} {s}\n", .{ i, rem[0..max_mul] });
 
-        if (std.mem.startsWith(u8, rem[0..], "do()")) {
+        if (!enable_mul and std.mem.startsWith(u8, rem[0..], "do()")) {
             enable_mul = true;
             i += "do()".len;
-        } else if (std.mem.startsWith(u8, rem[0..], "don't()")) {
+        } else if (enable_mul and std.mem.startsWith(u8, rem[0..], "don't()")) {
             enable_mul = false;
             i += "don't".len;
         } else if (std.mem.startsWith(u8, rem[0..], "mul(")) {
@@ -67,6 +66,15 @@ pub fn run(input: aoc.Input) !aoc.Output {
 }
 
 test "2024-3" {
+    // TODO: Add tests
     // try aoc.testPart1(0, run(""));
     // try aoc.testPart2(0, run(""));
 }
+
+// const std = struct {
+//     fn max(T: type, a: T, b: T) T {
+//         return if (a > b) a else b;
+//     }
+// };
+
+// std.ma

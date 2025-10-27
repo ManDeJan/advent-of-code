@@ -1,6 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 pub fn run(input: aoc.Input) !aoc.Output {
     const params = ScratchCardParams.fromInput(input);
     const test_params = comptime ScratchCardParams.fromInput("Card 1: 41 48 83 86 17 | 83 86  6 31 17  9 48 53\n");
@@ -43,8 +42,8 @@ fn scratchCards(
     const scratch_n = (length - scratch_start) / 3;
 
     var card_counts = try aoc.newVecCap(u32, 190);
-    defer card_counts.deinit();
-    try card_counts.appendNTimes(1, input.len / length);
+    defer card_counts.deinit(aoc.allocator);
+    try card_counts.appendNTimes(aoc.allocator, 1, input.len / length);
 
     var part1: i64 = 0;
     var i: usize = length;

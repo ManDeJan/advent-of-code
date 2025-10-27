@@ -1,6 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 // types & limits to play around with for performance
 const ParseT = i8;
 const NumT = i8;

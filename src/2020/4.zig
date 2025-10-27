@@ -1,7 +1,6 @@
 const std = @import("std");
 const mem = std.mem;
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 pub fn run(input: aoc.Input) anyerror!aoc.Output {
     var part1: i64 = 0;
     var part2: i64 = 0;

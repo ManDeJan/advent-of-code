@@ -1,6 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 pub fn run(input: aoc.Input) !aoc.Output {
     var part1: i64 = 0;
 
@@ -9,24 +8,24 @@ pub fn run(input: aoc.Input) !aoc.Output {
     var network = sections.next().?;
 
     // TODO map instructions to line numbers
-    var instructions align(1<<8) = [_]Instruction{undefined} ** (strToNode("ZZZ") + 1);
+    var instructions align(1 << 8) = [_]Instruction{undefined} ** (strToNode("ZZZ") + 1);
     // var instructions = std.AutoHashMap(Node, Instruction).init(aoc.allocator);
     // defer instructions.deinit();
     // try instructions.ensureTotalCapacity(1000);
     const length = "AAA = (BBB, CCC)\n".len;
 
     var a_nodes = aoc.newVec(Node);
-    defer a_nodes.deinit();
+    defer a_nodes.deinit(aoc.allocator);
     var i: usize = length;
     while (i <= network.len) : (i += length) {
         const instruction = network[i - length .. i - 1];
         const from = strToNode(instruction[0..3]);
         const left = strToNode(instruction[7..10]);
         const right = strToNode(instruction[12..15]);
-        instructions[from] = .{.left = left, .right = right};
+        instructions[from] = .{ .left = left, .right = right };
         // try instructions.put(from, .{.left = left, .right = right});
         if (instruction[2] == 'A') {
-            try a_nodes.append(from);
+            try a_nodes.append(aoc.allocator, from);
             // aoc.print("{s}: {}, {}, {}\n", .{instruction, from, left, right});
         }
     }
@@ -40,11 +39,10 @@ pub fn run(input: aoc.Input) !aoc.Output {
                 'R' => instructions[cur_node].right,
                 // 'L' => instructions.get(cur_node).?.left,
                 // 'R' => instructions.get(cur_node).?.right,
-                else => unreachable
+                else => unreachable,
             };
         }
     }
-
 
     var part2: u64 = 1;
     for (a_nodes.items) |a_node| {
@@ -57,7 +55,7 @@ pub fn run(input: aoc.Input) !aoc.Output {
                 'R' => instructions[cur_node].right,
                 // 'L' => instructions.get(cur_node).?.left,
                 // 'R' => instructions.get(cur_node).?.right,
-                else => unreachable
+                else => unreachable,
             };
         }
         part2 = lcm(part2, path_len);
@@ -75,8 +73,8 @@ const Instruction = packed struct {
 
 fn strToNode(str: *const [3]u8) Node {
     return @as(u32, str[0] - 'A') * (26 * 26) +
-           @as(u32, str[1] - 'A') * (26) +
-           @as(u32, str[2] - 'A');
+        @as(u32, str[1] - 'A') * (26) +
+        @as(u32, str[2] - 'A');
 }
 
 fn lcm(a: u64, b: u64) u64 {

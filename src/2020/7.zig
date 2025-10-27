@@ -1,6 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 const Rule = struct {
     contains: [4]?*Rule,
     contains_amt: [4]u8,

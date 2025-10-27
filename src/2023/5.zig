@@ -1,6 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 pub fn run(input: aoc.Input) !aoc.Output {
     var sections = aoc.split(input, "\n\n");
     var seeds_it = aoc.tokenizeScalar(sections.next().?["seeds: ".len..], ' ');

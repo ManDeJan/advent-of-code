@@ -50,17 +50,18 @@ pub fn splitScalar(buffer: []const u8, delimiter: u8) @TypeOf(mem.splitScalar(u8
     return mem.splitScalar(u8, buffer, delimiter);
 }
 
-pub fn newVec(comptime typeOf: type) @TypeOf(ArrayList(typeOf).init(allocator)) {
-    return std.ArrayList(typeOf).init(allocator);
+pub fn newVec(comptime typeOf: type) ArrayList(typeOf) {
+    return std.ArrayList(typeOf).empty;
 }
 
-pub fn newVecCap(comptime typeOf: type, comptime capacity: usize) !@TypeOf(ArrayList(typeOf).init(allocator)) {
+pub fn newVecCap(comptime typeOf: type, comptime capacity: usize) !ArrayList(typeOf) {
     return std.ArrayList(typeOf).initCapacity(allocator, capacity);
 }
 
 pub fn print(comptime format: []const u8, args: anytype) void {
-    const stdout = std.io.getStdOut().writer();
-    stdout.print(format, args) catch unreachable;
+    // const stdout = std.io.getStdOut().writer();
+    var stdout = std.fs.File.stdout().writer(&.{});
+    stdout.interface.print(format, args) catch unreachable;
 }
 
 pub fn printToString(comptime format: []const u8, args: anytype) []const u8 {
@@ -71,7 +72,7 @@ pub fn inputAsInts(comptime T: type, input: Input, comptime radix: anytype) !Arr
     var lines = tokenize(input, "\n");
     var nums = newVec(T);
     while (lines.next()) |line| {
-        try nums.append(try std.fmt.parseInt(T, line, radix));
+        try nums.append(allocator, try std.fmt.parseInt(T, line, radix));
     }
     return nums;
 }

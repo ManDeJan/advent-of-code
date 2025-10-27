@@ -1,14 +1,13 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 pub fn run(input: aoc.Input) !aoc.Output {
     var part1: i64 = 0;
     var part2: i64 = std.math.maxInt(i64);
 
     var commands = aoc.tokenize(input, "\n");
     var sizes = aoc.newVec(u32);
-    try sizes.ensureTotalCapacity(input.len / 12);
-    defer sizes.deinit();
+    try sizes.ensureTotalCapacity(aoc.allocator, input.len / 12);
+    defer sizes.deinit(aoc.allocator);
 
     const total_size = try calc_sizes(&commands, &sizes, &part1, 0);
 

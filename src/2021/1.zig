@@ -1,12 +1,11 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 pub noinline fn run(input: aoc.Input) !aoc.Output {
     var part1: i64 = 0;
     var part2: i64 = 0;
 
     var nums = try aoc.inputAsInts(u32, input, 10);
-    defer nums.deinit();
+    defer nums.deinit(aoc.allocator);
 
     for (nums.items[0 .. nums.items.len - 1], 0..) |num, i| {
         if (num < nums.items[i + 1]) {

@@ -1,15 +1,14 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 pub fn run(input: aoc.Input) !aoc.Output {
     var part1: i64 = 0;
     var part2: i64 = 0;
 
     var lines = aoc.splitLines(input);
     var hands1 = try aoc.newVecCap(u64, 1000);
-    defer hands1.deinit();
+    defer hands1.deinit(aoc.allocator);
     var hands2 = try aoc.newVecCap(u64, 1000);
-    defer hands2.deinit();
+    defer hands2.deinit(aoc.allocator);
     while (lines.next()) |line| {
         const value = try aoc.parseInt(u32, line["AAAAA ".len..]);
         const cards = [_]u8{ cardValue(line[0]), cardValue(line[1]), cardValue(line[2]), cardValue(line[3]), cardValue(line[4]) };
@@ -28,8 +27,8 @@ pub fn run(input: aoc.Input) !aoc.Output {
         hand1 |= value;
         hand2 <<= 32;
         hand2 |= value;
-        try hands1.append(hand1);
-        try hands2.append(hand2);
+        try hands1.append(aoc.allocator, hand1);
+        try hands2.append(aoc.allocator, hand2);
         // aoc.print("Hand: {:>20} Cards1: {any}, Hand: {}, Value: {}\n", .{hand, cards1, handType(cards1), value});
     }
 

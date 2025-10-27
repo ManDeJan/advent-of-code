@@ -1,6 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 pub fn run(input: aoc.Input) !aoc.Output {
     const part1: i64 = uniqueInWindow(4, input);
     const part2: i64 = uniqueInWindow(14, input);

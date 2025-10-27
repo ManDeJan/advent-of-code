@@ -1,6 +1,5 @@
 const std = @import("std");
-const aoc = @import("common.zig");
-
+const aoc = @import("../common.zig");
 const Line = struct {
     x1: u16,
     y1: u16,
@@ -17,7 +16,7 @@ pub noinline fn run(input: aoc.Input) !aoc.Output {
     while (input_lines.next()) |line| {
         // aoc.print("{s}\n", .{line});
         var points = aoc.tokenize(line, ", ->");
-        try lines.append(.{
+        try lines.append(aoc.allocator, .{
             .x1 = try std.fmt.parseInt(u16, points.next().?, 10),
             .y1 = try std.fmt.parseInt(u16, points.next().?, 10),
             .x2 = try std.fmt.parseInt(u16, points.next().?, 10),
